@@ -1,5 +1,8 @@
 "use client";
 
+import dynamic from "next/dynamic";
+const RiskMap = dynamic(() => import("@/components/RiskMap"), { ssr: false });
+
 import { useEffect, useState } from "react";
 
 type Risk = {
@@ -43,6 +46,7 @@ export default function Home() {
       ) : (
         <p>Loading risk...</p>
       )}
+      <RiskMap />
     </main>
   );
 }
